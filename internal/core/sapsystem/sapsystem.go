@@ -33,7 +33,6 @@ const (
 
 const (
 	sapInstallationPath             string = "/usr/sap"
-	sapMntPath                      string = "/sapmnt"
 	sapIdentifierPattern            string = "^[A-Z][A-Z0-9]{2}$" // PRD, HA1, etc
 	sapInstancePattern              string = "^[A-Z]+([0-9]{2})$" // HDB00, ASCS00, ERS10, etc
 	sapProfilePattern               string = "^(DEFAULT\\.PFL|[^.]*)$"
@@ -328,11 +327,11 @@ func FindInstances(fs afero.Fs, sapPath string) ([][]string, error) {
 	return instances, nil
 }
 
-// FindProfiles returns the latest profile file names in the /sapmnt/${SID}/folder folder.
+// FindProfiles returns the latest profile file names in the /usr/sap/${SID}/SYS/profile folder.
 func FindProfiles(fs afero.Fs, sid string) ([]string, error) {
 	profiles := []string{}
 
-	files, err := afero.ReadDir(fs, path.Join(sapMntPath, sid, "profile"))
+	files, err := afero.ReadDir(fs, path.Join(sapInstallationPath, sid, "SYS/profile"))
 	if err != nil {
 		return nil, err
 	}

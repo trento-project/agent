@@ -39,11 +39,11 @@ func (suite *SapInstanceHostnameResolverTestSuite) TestSapInstanceHostnameResolv
 	err = appFS.MkdirAll("/usr/sap/NWP", 0o644)
 	suite.Require().NoError(err)
 
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ERS10_sapqaser", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ERS10_sapqaser", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/NWP/profile/NWP_ERS10_sapnwper", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/NWP/SYS/profile/NWP_ERS10_sapnwper", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	suite.mockResolver.On("LookupHost", "sapqasas").Return([]string{"10.1.1.5"}, nil)
@@ -139,7 +139,7 @@ func (suite *SapInstanceHostnameResolverTestSuite) TestSapInstanceHostnameResolv
 	factResults, err := g.Gather(context.Background(), factRequests)
 	suite.Nil(factResults)
 	suite.Require().
-		EqualError(err, "fact gathering error: sapinstance-hostname-resolver-details-error - error gathering details: open /sapmnt/QAS/profile: file does not exist")
+		EqualError(err, "fact gathering error: sapinstance-hostname-resolver-details-error - error gathering details: open /usr/sap/QAS/SYS/profile: file does not exist")
 }
 
 func (suite *SapInstanceHostnameResolverTestSuite) TestSapInstanceHostnameResolverSkipsDiagnosticsAgent() {
@@ -151,7 +151,7 @@ func (suite *SapInstanceHostnameResolverTestSuite) TestSapInstanceHostnameResolv
 	err = appFS.MkdirAll("/usr/sap/QAS", 0o644)
 	suite.Require().NoError(err)
 
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	suite.mockResolver.On("LookupHost", "sapqasas").Return([]string{"10.1.1.5"}, nil)
@@ -203,7 +203,7 @@ func (suite *SapInstanceHostnameResolverTestSuite) TestSapInstanceHostnameResolv
 	err := appFS.MkdirAll("/usr/sap/QAS", 0o644)
 	suite.Require().NoError(err)
 
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	suite.mockResolver.On("LookupHost", "sapqasas").
