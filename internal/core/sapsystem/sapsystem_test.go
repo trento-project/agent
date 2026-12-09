@@ -1015,9 +1015,9 @@ func (suite *SAPSystemTestSuite) TestFindInstances() {
 func (suite *SAPSystemTestSuite) TestFindProfilesNotFound() {
 	appFS := afero.NewMemMapFs()
 	// create test files and directories
-	err := appFS.MkdirAll("/sapmnt/DEV/profile", 0o755)
+	err := appFS.MkdirAll("/usr/sap/DEV/SYS/profile", 0o755)
 	suite.Require().NoError(err)
-	err = appFS.MkdirAll("/sapmnt/PRD/profile", 0o755)
+	err = appFS.MkdirAll("/usr/sap/PRD/SYS/profile", 0o755)
 	suite.Require().NoError(err)
 
 	profiles, err := sapsystem.FindProfiles(appFS, "DEV")
@@ -1029,17 +1029,17 @@ func (suite *SAPSystemTestSuite) TestFindProfilesNotFound() {
 func (suite *SAPSystemTestSuite) TestFindProfiles() {
 	appFS := afero.NewMemMapFs()
 	// create test files and directories
-	err := afero.WriteFile(appFS, "/sapmnt/DEV/profile/DEFAULT.1.PFL", []byte{}, 0o644)
+	err := afero.WriteFile(appFS, "/usr/sap/DEV/SYS/rofile/DEFAULT.1.PFL", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/DEV/profile/DEFAULT.PFL", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/DEV/SYS/profile/DEFAULT.PFL", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/DEV/profile/dev_profile", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/DEV/SYS/profile/dev_profile", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/DEV/profile/dev_profile.1", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap//DEV/SYS/profile/dev_profile.1", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/DEV/profile/dev_profile.bak", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap//DEV/SYS/profile/dev_profile.bak", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/PRD/profile/prd_profile", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/PRD/SYS/profile/prd_profile", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	profiles, err := sapsystem.FindProfiles(appFS, "DEV")

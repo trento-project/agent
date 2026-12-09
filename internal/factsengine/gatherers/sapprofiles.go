@@ -17,7 +17,7 @@ import (
 
 const (
 	SapProfilesGathererName = "sap_profiles"
-	sapMntPath              = "/sapmnt"
+	sapInstallationPath     = "/usr/sap"
 
 	sapProfilesFileSystemMsg = "error reading the sap profiles file system"
 	sapProfilesDecodingMsg   = "error decoding sap profiles content"
@@ -122,7 +122,7 @@ func mapSapProfiles(fs afero.Fs, sid string) ([]SapProfile, error) {
 	}
 
 	for _, profileName := range profileNames {
-		profilePath := path.Join(sapMntPath, sid, "profile", profileName)
+		profilePath := path.Join(sapInstallationPath, sid, "SYS/profile", profileName)
 
 		content, err := sapsystem.GetProfileData(fs, profilePath)
 		if err != nil {
