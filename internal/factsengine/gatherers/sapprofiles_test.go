@@ -34,23 +34,23 @@ func (suite *SapProfilesTestSuite) TestSapProfilesSuccess() {
 
 	defaultProfileFile, _ := os.Open(helpers.GetFixturePath("gatherers/sap_profile.default"))
 	defaultProfileContent, _ := io.ReadAll(defaultProfileFile)
-	err = afero.WriteFile(appFS, "/sapmnt/PRD/profile/DEFAULT.PFL", defaultProfileContent, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/PRD/SYS/profile/DEFAULT.PFL", defaultProfileContent, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/PRD/profile/DEFAULT.1.PFL", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/PRD/SYS/profile/DEFAULT.1.PFL", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	ascsProfileFile, _ := os.Open(helpers.GetFixturePath("gatherers/sap_profile.ascs"))
 	ascsProfileContent, _ := io.ReadAll(ascsProfileFile)
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas", ascsProfileContent, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas", ascsProfileContent, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas.1", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas.1", []byte{}, 0o644)
 	suite.Require().NoError(err)
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas.bak", []byte{}, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas.bak", []byte{}, 0o644)
 	suite.Require().NoError(err)
 
 	minimalProfileFile, _ := os.Open(helpers.GetFixturePath("gatherers/sap_profile.minimal"))
 	minimalProfileContent, _ := io.ReadAll(minimalProfileFile)
-	err = afero.WriteFile(appFS, "/sapmnt/QAS/profile/DEFAULT.PFL", minimalProfileContent, 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/QAS/SYS/profile/DEFAULT.PFL", minimalProfileContent, 0o644)
 	suite.Require().NoError(err)
 
 	gatherer := gatherers.NewSapProfilesGatherer(appFS)
@@ -77,7 +77,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesSuccess() {
 												Value: "DEFAULT.PFL",
 											},
 											"path": &entities.FactValueString{
-												Value: "/sapmnt/PRD/profile/DEFAULT.PFL",
+												Value: "/usr/sap/PRD/SYS/profile/DEFAULT.PFL",
 											},
 											"content": &entities.FactValueMap{
 												Value: map[string]entities.FactValue{
@@ -183,7 +183,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesSuccess() {
 												Value: "DEFAULT.PFL",
 											},
 											"path": &entities.FactValueString{
-												Value: "/sapmnt/QAS/profile/DEFAULT.PFL",
+												Value: "/usr/sap/QAS/SYS/profile/DEFAULT.PFL",
 											},
 											"content": &entities.FactValueMap{
 												Value: map[string]entities.FactValue{
@@ -203,7 +203,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesSuccess() {
 												Value: "QAS_ASCS00_sapqasas",
 											},
 											"path": &entities.FactValueString{
-												Value: "/sapmnt/QAS/profile/QAS_ASCS00_sapqasas",
+												Value: "/usr/sap/QAS/SYS/profile/QAS_ASCS00_sapqasas",
 											},
 											"content": &entities.FactValueMap{
 												Value: map[string]entities.FactValue{
@@ -345,7 +345,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesNoProfiles() {
 	err := appFS.MkdirAll("/usr/sap/PRD", 0o644)
 	suite.Require().NoError(err)
 
-	err = appFS.MkdirAll("/sapmnt/PRD/profile", 0o755)
+	err = appFS.MkdirAll("/usr/sap/PRD/SYS/profile", 0o755)
 	suite.Require().NoError(err)
 
 	gatherer := gatherers.NewSapProfilesGatherer(appFS)
@@ -387,7 +387,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesMalformedProfile() {
 
 	// Lines without a '=' separator are ignored on a best-effort basis, so a
 	// malformed profile yields an empty content map rather than an error.
-	err = afero.WriteFile(appFS, "/sapmnt/PRD/profile/DEFAULT.PFL", []byte("invalid"), 0o644)
+	err = afero.WriteFile(appFS, "/usr/sap/PRD/SYS/profile/DEFAULT.PFL", []byte("invalid"), 0o644)
 	suite.Require().NoError(err)
 
 	gatherer := gatherers.NewSapProfilesGatherer(appFS)
@@ -414,7 +414,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesMalformedProfile() {
 												Value: "DEFAULT.PFL",
 											},
 											"path": &entities.FactValueString{
-												Value: "/sapmnt/PRD/profile/DEFAULT.PFL",
+												Value: "/usr/sap/PRD/SYS/profile/DEFAULT.PFL",
 											},
 											"content": &entities.FactValueMap{
 												Value: map[string]entities.FactValue{},
@@ -445,7 +445,7 @@ func (suite *SapProfilesTestSuite) TestSapProfilesSkipsDiagnosticsAgent() {
 	err = appFS.MkdirAll("/usr/sap/PRD", 0o644)
 	suite.Require().NoError(err)
 
-	err = appFS.MkdirAll("/sapmnt/PRD/profile", 0o755)
+	err = appFS.MkdirAll("/usr/sap/PRD/SYS/profile", 0o755)
 	suite.Require().NoError(err)
 
 	gatherer := gatherers.NewSapProfilesGatherer(appFS)
