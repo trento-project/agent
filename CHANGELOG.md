@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.2.1](https://github.com/trento-project/agent/tree/2.4.0/compare/3.2.0...3.2.1) - 2026-12-11
+
+### What's Changed
+
+* Use /usr/sap/<SID>/SYS/profile directory instead of /sapmnt (#735) @trentobot, @anmazzotti
+
+#### Maintenance
+
+* Allow triggering release workflow manually (#743) @trentobot, @skrech
+
+#### Dependencies
+
+* Bump golang.org/x/net from 0.58.0 to 0.61.0 (CVE-2026-97032, CVE-2026-78663, CVE-2026-78669, CVE-2026-78660, CVE-2026-78659, bsc#1287218, bsc#1287124, bsc#1285202, bsc#1287029, bsc#1286968) (#737) @trentobot, [@dependabot[bot]](https://github.com/apps/dependabot)
+
+**Full Changelog**: https://github.com/trento-project/agent/compare/3.2.0...3.2.1
+
 ## [3.2.0](https://github.com/trento-project/agent/tree/2.4.0/compare/3.1.3...3.2.0) - 2026-10-20
 
 ### What's Changed
@@ -78,10 +94,8 @@
 * Bump golang.org/x/mod from 0.34.0 to 0.36.0 (#588) [@dependabot[bot]](https://github.com/apps/dependabot)
 * Bump github.com/tidwall/gjson from 1.18.0 to 1.19.0 (#589) [@dependabot[bot]](https://github.com/apps/dependabot)
 * Bump contracts ref (#590) @nelsonkopliku
-
 </details>
 **Full Changelog**: https://github.com/trento-project/agent/compare/3.1.0...3.2.0
-
 ## [3.1.3](https://github.com/trento-project/agent/tree/2.4.0/compare/3.1.2...3.1.3) - 2026-09-10
 
 ### What's Changed
@@ -130,7 +144,6 @@
 </details>
 **Full Changelog**: https://github.com/trento-project/agent/compare/3.1.2...3.1.3
 ## [3.1.2](https://github.com/trento-project/agent/tree/2.4.0/compare/3.1.1...3.1.2) - 2026-07-15
-
 ### What's Changed
 
 * Bump github.com/prometheus-community/pro-bing from 0.8.0 to 0.9.0 (#611) @balanza
@@ -246,7 +259,6 @@
 * Update workbench dependency (#450) @arbulu89
 * Remove support for the 64 Bit ARM (aarch64/arm64) (#445) @janvhs
 #### Features
-
 * Add managed field to crm_mon group (#457) @arbulu89
 * Systemd units discovery (#455) @nelsonkopliku
 
@@ -340,7 +352,6 @@
 * RabbitMQ Supports SSL Config (#406) @CDimonaco
 * Handle context in plugins (#361) @balanza
 * Customize node exporter target (#356) @arbulu89
-
 #### Bug Fixes
 
 * Use discoveries as list instead of map to guarantee order (#436) @arbulu89
@@ -395,7 +406,6 @@
 ### Fixed
 - Fix install-agent.sh with --use-tgz [#334](https://github.com/trento-project/agent/pull/334) (@stefanotorresi)
 - Updated osutil to fix missing dependency [#333](https://github.com/trento-project/agent/pull/333) (@CDimonaco)
-
 ### Closed Issues
 
 - wrong path in install-agent.sh [#222](https://github.com/trento-project/agent/issues/222)
