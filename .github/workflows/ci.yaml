@@ -64,7 +64,7 @@ jobs:
         with:
           go-version: ${{ env.GOLANG_VERSION }}
       - name: Docker Compose dependencies
-        uses: isbang/compose-action@cdaf49f2d715a87c3387e86cb35c772b14f0efe0 # v3.2.1
+        uses: isbang/compose-action@2b5b9a275511b1f6f417d2095608d6290c10aec4 # v3.2.2
         with:
           compose-file: "./docker-compose.yaml"
           down-flags: "--volumes"
