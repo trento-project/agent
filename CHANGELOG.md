@@ -58,7 +58,7 @@
 
 <details>
 <summary>36 changes</summary>
-* Bump github.com/rabbitmq/amqp091-go from 1.13.0 to 1.14.0 (#715) [@dependabot[bot]](https://github.com/apps/dependabot)
+* Bump github.com/rabbitmq/amqp091-go from 1.13.0 to 1.14.0 (CVE-2026-107386, bsc#1284843) (#715) [@dependabot[bot]](https://github.com/apps/dependabot)
 * Bump golang.org/x/sync from 0.23.0 to 0.24.0 (#713) [@dependabot[bot]](https://github.com/apps/dependabot)
 * Bump the common-workflows group with 4 updates (#711) [@dependabot[bot]](https://github.com/apps/dependabot)
 * Bump isbang/compose-action from 3.1.0 to 3.2.0 (#710) [@dependabot[bot]](https://github.com/apps/dependabot)
@@ -132,10 +132,10 @@
 <details>
 <summary>10 changes</summary>
 * Bump golang.org/x/mod from 0.38.0 to 0.40.0 (#702) @trentobot
-* Bump google.golang.org/grpc from 1.83.1 to 1.83.2 in the go_modules group across 1 directory (#698) @trentobot
-* Bump github.com/rabbitmq/amqp091-go from 1.12.0 to 1.13.0 in the go_modules group across 1 directory (#697) @trentobot
-* Bump google.golang.org/grpc from 1.82.1 to 1.83.1 in the go_modules group across 1 directory (#694) @trentobot
-* Bump golang.org/x/text from v0.38.0 to v0.39.0 (#692) @trentobot
+* Bump google.golang.org/grpc from 1.83.1 to 1.83.2 in the go_modules group across 1 directory (CVE-2026-39821, bsc#1266476) (#698) @trentobot
+* Bump github.com/rabbitmq/amqp091-go from 1.12.0 to 1.13.0 in the go_modules group across 1 directory (CVE-2026-77403, CVE-2026-77404, CVE-2026-77405, CVE-2026-77406, CVE-2026-77407, CVE-2026-77408, CVE-2026-77409, CVE-2026-77410, CVE-2026-77411, CVE-2026-77412, CVE-2026-79921, bsc#1281073, bsc#1280913, bsc#1280916, bsc#1280917, bsc#1280919, bsc#1280922, bsc#1280926, bsc#1280936, bsc#1280938, bsc#1280908, bsc#1277124) (#697) @trentobot
+* Bump google.golang.org/grpc from 1.82.1 to 1.83.1 in the go_modules group across 1 directory (CVE-2026-84445, CVE-2026-84304, CVE-2026-84303, bsc#1278756, bsc#1279071, bsc#1279244) (#694) @trentobot
+* Bump golang.org/x/text from v0.38.0 to v0.39.0 (CVE-2026-56852, bsc#1272114) (#692) @trentobot
 * Bump golang.org/x/mod from 0.37.0 to 0.38.0 (#686) @trentobot
 * Bump google.golang.org/grpc from 1.79.3 to 1.82.1 in the go_modules group across 1 directory (#679) @trentobot
 * Bump golang.org/x/sync from 0.21.0 to 0.22.0 (#677) @trentobot
@@ -160,7 +160,7 @@
 
 ### What's Changed
 
-* Bump golang.org/x/net to v0.55.0 (#593) @balanza
+* Bump golang.org/x/net to v0.55.0 (CVE-2026-33814, bsc#1265646) (#593) @balanza
 * Bump contracts ref (#595) @balanza
 * Bump github.com/tidwall/gjson from 1.18.0 to 1.19.0 (#596) @balanza
 * Bump golang.org/x/mod from 0.34.0 to 0.36.0 (#597) @balanza
