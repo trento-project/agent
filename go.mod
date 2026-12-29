@@ -31,7 +31,7 @@ require (
 	github.com/trento-project/contracts/go v0.2.1-0.20261014080835-6c64b180d0c1
 	github.com/wagslane/go-rabbitmq v0.16.1
 	go.uber.org/goleak v1.3.0
-	golang.org/x/mod v0.43.0
+	golang.org/x/mod v0.44.0
 	golang.org/x/sync v0.25.0
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/ini.v1 v1.68.0
